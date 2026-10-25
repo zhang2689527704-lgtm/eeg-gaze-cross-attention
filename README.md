@@ -1,4 +1,4 @@
-# CausalEEGNet — EEG–gaze temporal predictive alignment
+# TemporalMaskedEEGNet — EEG–gaze temporal predictive alignment
 
 Code, results, and held-out predictions accompanying the manuscript:
 
@@ -13,9 +13,9 @@ small in this structured grid task, while the temporally masked
 cross-attention assigns exactly zero attention to prohibited (future)
 positions.
 
-**Name note.** The manuscript calls the architecture **CausalEEGNet**. The
+**Name note.** The manuscript calls the architecture **TemporalMaskedEEGNet**. The
 code identifier is `TempAlignEEGNet` (the name used during development); the
-two refer to the same model. Figure labels use CausalEEGNet.
+two refer to the same model. Figure labels use TemporalMaskedEEGNet.
 
 ## Repository layout
 
@@ -85,7 +85,7 @@ proposed model and its variants.
 
 | Model | held-out r (Δcol) |
 |---|---|
-| CausalEEGNet (full) | 0.221 |
+| TemporalMaskedEEGNet (full) | 0.221 |
 | Gaze-only (same architecture) | 0.207 |
 | EEG-only (same architecture) | 0.034 |
 | Masked LSTM | 0.209 |
