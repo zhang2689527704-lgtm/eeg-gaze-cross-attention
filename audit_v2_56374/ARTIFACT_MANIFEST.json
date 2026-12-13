@@ -1,0 +1,83 @@
+{
+  "release_tag": "v2.0-56374",
+  "manuscript_id": "Access-2026-56374",
+  "title": "TemporalMaskedEEGNet: A temporally masked cross-attention framework for probing EEG-gaze temporal predictability",
+  "repository_url": "https://github.com/zhang2689527704-lgtm/eeg-gaze-cross-attention",
+  "protocol": {
+    "cohort_listed": 158,
+    "cohort_complete": 126,
+    "cohort_qc_passed": 125,
+    "cohort_paired_ge30_windows": 118,
+    "candidate_windows": 43978,
+    "qc_passed_windows": 38360,
+    "dropped_lt2_gaze_windows": 31482,
+    "dropped_no_future_gaze_windows": 483,
+    "dropped_eeg_ptp_250uv_windows": 5618,
+    "outer_folds": 5,
+    "outer_split_seed": 42,
+    "outer_test_participants_per_fold": 25,
+    "inner_train_participants_per_fold": 80,
+    "inner_val_participants_per_fold": 20,
+    "inner_split_seed_formula": "1000 + fold",
+    "neural_seeds": [42, 43, 44],
+    "statistical_baseline_seeds": [0],
+    "optimizer": "AdamW(lr=5e-4, weight_decay=1e-3)",
+    "loss": "HuberLoss(delta=1.0)",
+    "warmup_epochs": 3,
+    "max_epochs": 40,
+    "early_stopping_patience": 8,
+    "min_epochs": 5
+  },
+  "mask_verification": {
+    "fixed_mask_train_max_blocked_attn": 0.0,
+    "fixed_mask_eval_max_blocked_attn": 0.0,
+    "learned_mask_train_tau05_max_blocked_attn": 0.0,
+    "learned_mask_eval_hard05_max_blocked_attn": 0.0,
+    "hard_support_anchor": "j=0 forced open in both train and eval",
+    "additive_penalty": "(1 - G) * (-1e9)"
+  },
+  "horizon_audit_qc_38360": {
+    "t_target_minus_t_eeg_end_ms": {
+      "median": 14.49,
+      "iqr": [7.19, 445.90],
+      "p05_p95": [1.43, 3773.18],
+      "mean": 898.12,
+      "pct_le_20ms": 57.91,
+      "pct_le_500ms": 76.05,
+      "pct_gt_500ms": 23.95
+    },
+    "t_target_minus_t_last_gaze_ms": {
+      "median": 16.70,
+      "iqr": [16.70, 1067.60],
+      "pct_le_20ms": 55.80,
+      "pct_le_500ms": 66.48,
+      "pct_gt_500ms": 33.52
+    },
+    "interp_endpoint_clamping_pct": {
+      "left": 99.71,
+      "right": 45.96
+    }
+  },
+  "causal_past_only_audit": {
+    "eligible_windows": 35321,
+    "participants_ge30_windows": 115,
+    "past_boundary_max_error": 0.0,
+    "offline_full_r_col": 0.2353,
+    "past_only_full_r_col": 0.2330,
+    "offline_minus_past_only": [0.0023, -0.0070, 0.0125],
+    "past_only_minus_gaze_only": [0.0018, -0.0293, 0.0340]
+  },
+  "item_provenance": [
+    {"item": "Table 1 & Fig. 4", "script": "run_main.py, run_extra_models.py, make_figures.py", "artifact": "results/summary.json, preds_main_*.npz, preds_extra_*.npz"},
+    {"item": "Table 2 & Fig. 5", "script": "run_ablations.py, verify_mask.py", "artifact": "results/summary.json, results/mask_verification.json"},
+    {"item": "Table 3", "script": "run_ablations.py (LTC_h64)", "artifact": "results/summary.json"},
+    {"item": "Fig. 6 & Fig. 7", "script": "extract_attention_profiles.py, run_channel_zeroout.py", "artifact": "results/attention_profiles.json, results/channel_zeroout.json"},
+    {"item": "Table 4 & Fig. 8", "script": "verify_mask.py, run_synth_extra.py, run_structure_history.py", "artifact": "results/mask_verification.json, results/learned_structure_history.json"},
+    {"item": "Table 5, Fig. 9 & Fig. 10", "script": "run_lagged.py", "artifact": "results/lagged_analysis.json"},
+    {"item": "Table 6 & Fig. 11", "script": "run_ablations.py (BandTheta/Alpha/Beta)", "artifact": "results/summary.json, preds_ablation_Band*.npz"},
+    {"item": "Table 7 & Fig. 12", "script": "run_ablations.py (PermutedEEG/Target)", "artifact": "results/summary.json, preds_ablation_Permuted*.npz"},
+    {"item": "Table 8 & Fig. 13", "script": "summarize_results.py", "artifact": "results/summary.json['paired'], complete_paired_table_holm.csv, results/per_participant_metrics.csv"},
+    {"item": "Table 9", "script": "data_pipeline.py, causal past-only audit", "artifact": "paper1_horizon_stratified_38360.csv, bootstrap_summary.csv, cohort_summary.json"},
+    {"item": "Table 10", "script": "ARTIFACT_MANIFEST.json", "artifact": "v2.0-56374"}
+  ]
+}

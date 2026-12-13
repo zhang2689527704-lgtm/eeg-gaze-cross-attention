@@ -1,0 +1,35 @@
+{
+  "candidate_windows": 43978,
+  "eligible_windows": 35321,
+  "historical_participants": 125,
+  "eligible_participants": 122,
+  "participant_metric_n": 115,
+  "horizons": {
+    "horizon_from_eeg_ms": {
+      "count": 35321.0,
+      "mean": 781.9338520528817,
+      "std": 3712.963301367075,
+      "min": 0.0002384185791015625,
+      "5%": 1.4209747314453125,
+      "25%": 7.163047790527344,
+      "50%": 14.393806457519531,
+      "75%": 424.94797706604004,
+      "95%": 3506.7431926727295,
+      "max": 192805.28783798218
+    },
+    "horizon_from_last_gaze_ms": {
+      "count": 35321.0,
+      "mean": 1046.4724245287682,
+      "std": 3853.398523567052,
+      "min": 15.999794006347656,
+      "5%": 16.59989356994629,
+      "25%": 16.700029373168945,
+      "50%": 16.700029373168945,
+      "75%": 1017.6000595092773,
+      "95%": 4353.800058364868,
+      "max": 194768.59998703003
+    }
+  },
+  "past_boundary_max_error": 0.0,
+  "note": "QC uses causal bandpassed signal before EOG; warmup=10 s; cohort differs from original paper"
+}
